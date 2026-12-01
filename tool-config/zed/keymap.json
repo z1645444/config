@@ -64,6 +64,11 @@
       "space c r": "editor::Rename",
       "shift-k": "editor::Hover",
 
+      // Surround (LazyVim 风格)
+      "g s a": "vim::PushAddSurrounds",
+      "g s d": "vim::PushDeleteSurrounds",
+      "g s r": "vim::PushChangeSurrounds",
+
       // 诊断
       "space x x": "diagnostics::Deploy",
       "space x d": "diagnostics::DeployCurrentFile",
@@ -103,6 +108,7 @@
     "context": "VimControl && vim_mode == visual && !menu",
     "bindings": {
       "shift-s": "vim::PushAddSurrounds",
+      "g s a": "vim::PushAddSurrounds",
       "space w o": "workspace::CloseAllDocks",
       "space g h s": "git::StageRange",
       "space g h r": "git::Restore",
@@ -141,4 +147,3 @@
     }
   }
 ]
-
