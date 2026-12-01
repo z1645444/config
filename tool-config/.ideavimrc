@@ -21,27 +21,25 @@
 " ============ END ============
 
 
-"
-" Basic settings
-"
+" ==============================================================================
+" Basic Settings
+" ==============================================================================
+let mapleader = "\<space>"
+
+" UI & Editor
 set number
 set relativenumber
 set cursorline
-
 set list
-
 set scrolloff=5
+set showcmd
+set foldlevel=99
 
 " Prevent auto line split
 set wrap
 set tw=0
 
-set foldlevel=99
-
-" Better command line
-set showcmd
-
-" Searching options
+" Searching
 set hlsearch
 exec "nohlsearch"
 set incsearch
@@ -51,44 +49,96 @@ set smartcase
 " EOL format
 set fileformat=unix
 
-" more time for myself to fit new plugins
+" More time for myself to fit new plugins
 set timeoutlen=10000
 
 
-"
-" Basic key mapping
-"
-
+" ==============================================================================
+" General & Clipboard
+" ==============================================================================
 " <Esc> alternative
 "inoremap jk <Esc>
 
-" Leader Key
-let mapleader = "\<space>"
+" Bind Esc to clear hlsearch
+"nmap <silent> <Esc> :nohlsearch<CR>
 
-" Copy to system clipboard
+" Copy / Paste with system clipboard
 noremap <leader>Y "+y
-
-" Paste from system clipboard
 noremap <leader>P "+p
 
-" Split Windows
+
+" ==============================================================================
+" Window, Tab & Tool Window Management
+" ==============================================================================
+" Split windows
 nmap <leader>- :split<CR>
 " ! supposed to be the pipe, an issue
 "nmap <leader>| :vsplit<CR>
 
-" side-bar
+" Focus window
+map <C-h> <C-w>h
+map <C-l> <C-w>l
+map <C-j> <C-w>j
+map <C-k> <C-w>K
+
+" Hide menu / windows
+" when support API, be more separated
+" HideSideWindows and a non-existent API to hide bottom window
+map <leader>wo <Action>(HideAllWindows)
+
+" Focus to terminal tool window
+map <C-/> <Action>(ActivateTerminalToolWindow)
+
+" Navigate & close tabs
+nmap H <Action>(PreviousTab)
+nmap L <Action>(NextTab)
+nmap <leader>bd <Action>(CloseContent)
+
+
+" ==============================================================================
+" File, Search & Project Navigation
+" ==============================================================================
+" Sidebar
 nmap <leader>e <Action>(SelectInProjectView)
 nmap <leader>E <Action>(SelectInProjectView)
 
-" Document / Hover
+" Search & Find
+map <leader>ff <Action>(SearchEverywhere)
+map <leader><space> <Action>(FindInPath)
+map <leader>/ <Action>(FindInPath)
+map <leader>sg <Action>(FindInPath)
+map <leader>sG <Action>(FindInPath)
+map <leader>sb <Action>(Find)
+" not work
+"map <leader>sS <Action>(Find)<Action>(ToggleFindInSelection)
+"map gr <Action>(FindUsages)
+
+" Bookmarks
+map <leader>sm <Action>(ShowBookmarks)
+
+" Projects
+nmap <leader>fp <Action>(ManageRecentProjects)
+nmap <leader>qq <Action>(CloseProject)
+
+" Copy file paths
+nmap <leader>fya <Action>(CopyAbsolutePath)
+nmap <leader>fyr <Action>(CopyPathFromRepositoryRootProvider)
+nmap <leader>fyf <Action>(CopyFileName)
+
+
+" ==============================================================================
+" Code Intelligence, Refactoring & Folding
+" ==============================================================================
+" Document / Hover & Definition
 nmap K <Action>(ShowHoverInfo)
 
-" Definition
-nmap <leader>gd <Action>(QuickImplementations)
+" Structure
+map <leader>cs <Action>(ActivateStructureToolWindow)
 
-" Rename
+" Rename & Refactor
 map <leader>cr <Action>(RenameElement)
 map <leader>cR <Action>(RenameFile)
+map <leader>ca <Action>(RefactoringMenu)
 
 " Format
 " ! When supports `&filetype`, set prettier only for [.js, .jsx, .ts, .tsx, .vue] and set embedded formatter for the rest files. Or when autocmd supported.
@@ -99,19 +149,6 @@ else
   nmap <leader>cf <Action>(ReformatCode)
 endif
 
-" Refactor related
-map <leader>ca <Action>(RefactoringMenu)
-
-" Navigate tabs
-nmap H <Action>(PreviousTab)
-nmap L <Action>(NextTab)
-
-" Close current tab
-nmap <leader>bd <Action>(CloseContent)
-
-" Bind Esc to clear hlsearch
-"nmap <silent> <Esc> :nohlsearch<CR>
-
 " Collapse to specific level
 nmap <leader>z1 <Action>(CollapseAllRegions) <Action>(ExpandAllToLevel1)
 nmap <leader>z2 <Action>(CollapseAllRegions) <Action>(ExpandAllToLevel2)
@@ -119,16 +156,10 @@ nmap <leader>z3 <Action>(CollapseAllRegions) <Action>(ExpandAllToLevel3)
 nmap <leader>z4 <Action>(CollapseAllRegions) <Action>(ExpandAllToLevel4)
 nmap <leader>z5 <Action>(CollapseAllRegions) <Action>(ExpandAllToLevel5)
 
-" Navigate among projects
-nmap <leader>fp <Action>(ManageRecentProjects)
-nmap <leader>qq <Action>(CloseProject)
 
-" Copy-related
-nmap <leader>fya <Action>(CopyAbsolutePath)
-nmap <leader>fyr <Action>(CopyPathFromRepositoryRootProvider)
-nmap <leader>fyf <Action>(CopyFileName)
-
-" Git related
+" ==============================================================================
+" Git / VCS & Diff
+" ==============================================================================
 " open or copy remote url is not supported yet
 map <leader>gb <Action>(ActivateVersionControlToolWindow)
 map <leader>gc <Action>(Vcs.Show.Log)
@@ -137,71 +168,44 @@ vmap <leader>ghd <Action>(Vcs.ShowHistoryForBlock)
 nmap <leader>gf <Action>(LocalHistory.ShowHistory)
 vmap <leader>gf <Action>(LocalHistory.ShowSelectionHistory)
 nmap <leader>gd <Action>(ActivateCommitToolWindow)
+
+" Hunk / Diff / Conflict navigation
 nmap ]h <Action>(VcsShowNextChangeMarker)
 nmap [h <Action>(VcsShowPrevChangeMarker)
 nmap [H gg<Action>(VcsShowNextChangeMarker)
 nmap ]H G<Action>(VcsShowPrevChangeMarker)
+nmap ]c <Action>(Diff.NextConflict)
+nmap [c <Action>(Diff.PreviousConflict)
+nmap <C-w><C-w> <Action>(Diff.FocusOppositePane)
+nmap <leader>g> <Action>(Diff.ApplyLeftSide)
+nmap <leader>g< <Action>(Diff.ApplyRightSide)
+nmap <leader>g= <Action>(Diff.ApplyNonConflicts)
+nmap <leader>gi> <Action>(Diff.IgnoreLeftSide)
+nmap <leader>gi< <Action>(Diff.IgnoreRightSide)
 
-" hide menu
-" when support API, be more separated
-" HideSideWindows and a non-existent API to hide bottom window
-map <leader>wo <Action>(HideAllWindows)
 
-" Focus to terminal tool window
-map <C-/> <Action>(ActivateTerminalToolWindow)
-
-" Search
-map <leader>ff <Action>(SearchEverywhere)
-
-" Find
-map <leader><space> <Action>(FindInPath)
-map <leader>/ <Action>(FindInPath)
-map <leader>sg <Action>(FindInPath)
-map <leader>sG <Action>(FindInPath)
-map <leader>sb <Action>(Find)
-" not work
-"map <leader>sS <Action>(Find)<Action>(ToggleFindInSelection)
-"map gr <Action>(FindUsages)
-
-" Marks
-map <leader>sm <Action>(ShowBookmarks)
-
-" Focus window
-map <C-h> <C-w>h
-map <C-l> <C-w>l
-map <C-j> <C-w>j
-map <C-k> <C-w>K
-
-" Show structure
-map <leader>cs <Action>(ActivateStructureToolWindow)
-
-"
-" Plug
-"
+" ==============================================================================
+" Plugins
+" ==============================================================================
 Plug 'machakann/vim-highlightedyank'
 Plug 'tpope/vim-surround'
 Plug 'preservim/nerdtree'
 Plug 'terryma/vim-multiple-cursors'
 Plug 'tpope/vim-commentary'
-Plug 'machakann/vim-highlightedyank'
 Plug 'easymotion/vim-easymotion'
-" Plug end
+
+" Which-key
+set which-key
 
 
-"
-" Plug key mapping
-"
-
+" ==============================================================================
+" Plugin Mappings (JetBrains Plugins: *INSTALL PLUGIN FIRST*)
+" ==============================================================================
 " vim-surround
 let g:surround_no_mappings=1
 map gsd <Plug>DSurround
 map gsr <Plug>CSurround
 map gsa <Plug>YSurround
-
-
-"
-" JetBrains' IDEs Plug mapping -> *INSTALL PLUGIN FIRST*
-"
 
 " easymotion
 "let g:EasyMotion_do_mapping=0
@@ -239,7 +243,3 @@ map [B <Action>(com.mnw.tabmover.actions.MoveTabUpAction)
 map ]B <Action>(com.mnw.tabmover.actions.MoveTabDownAction)
 map [[B <Action>(com.mnw.tabmover.actions.MoveTabToFirstAction)
 map ]]B <Action>(com.mnw.tabmover.actions.MoveTabToLastAction)
-
-" Which key
-set which-key
-
