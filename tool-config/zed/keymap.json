@@ -54,7 +54,10 @@
       "space w d": "pane::CloseAllItems",
       "space w o": "workspace::CloseAllDocks",
       "space b d": "pane::CloseActiveItem",
-      "space e": "project_panel::ToggleFocus",
+      "space e": [
+        "action::Sequence",
+        ["pane::RevealInProjectPanel", "project_panel::ToggleFocus"]
+      ],
       "space shift-e": "project_panel::ToggleFocus",
       "ctrl-/": "workspace::ToggleBottomDock",
 
