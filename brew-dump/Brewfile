@@ -1,3 +1,4 @@
+tap "detachhead/tap"
 tap "felixkratz/formulae"
 tap "nikitabobko/tap"
 tap "sdkman/tap"
@@ -17,6 +18,8 @@ brew "cowsay"
 brew "zstd"
 # Debian package management system
 brew "dpkg"
+# TUI 3-way git mergetool
+brew "ec"
 # Perl lib for reading and writing EXIF metadata
 brew "exiftool"
 # Like neofetch, but much faster because written mostly in C
@@ -59,8 +62,6 @@ brew "llvm"
 brew "lua"
 # Unix documentation system
 brew "man-db"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Easily convert Marp Markdown files into static HTML/CSS, PDF, PPT and images
 brew "marp-cli"
 # Another rule-based tunnel in Go, formerly known as ClashMeta
@@ -73,6 +74,8 @@ brew "neovim"
 brew "ripgrep"
 # AI coding agent, built for the terminal
 brew "opencode"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # SSL/TLS VPN implementing OSI layer 2 or 3 secure network extension
 brew "openvpn"
 # AI agent toolkit
@@ -131,25 +134,45 @@ cask "claude-code"
 cask "codex"
 # Photography workflow application and raw developer
 cask "darktable"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Fira patched with Nerd Fonts developer icons
 cask "font-fira-mono-nerd-font"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Monospaced coding font with programming ligatures
 cask "font-maple-mono"
+# Monospaced coding font with CJK glyphs
 cask "font-maple-mono-cn"
+# Monospaced coding font with Nerd Fonts icons
 cask "font-maple-mono-nf"
+# Monospaced coding font with CJK glyphs and Nerd Fonts icons
 cask "font-maple-mono-nf-cn"
+# Ligature-free coding font
 cask "font-maple-mono-nl"
+# Ligature-free coding font with CJK glyphs
 cask "font-maple-mono-nl-cn"
+# Ligature-free coding font with Nerd Fonts icons
 cask "font-maple-mono-nl-nf"
+# Ligature-free coding font with CJK glyphs and Nerd Fonts icons
 cask "font-maple-mono-nl-nf-cn"
+# Coding font with conventional letterforms featuring programming ligatures
 cask "font-maple-mono-normal"
+# Coding font with conventional letterforms featuring CJK glyphs
 cask "font-maple-mono-normal-cn"
+# Coding font with conventional letterforms featuring Nerd Fonts icons
 cask "font-maple-mono-normal-nf"
+# Coding font with conventional forms, CJK characters and Nerd Fonts icons
 cask "font-maple-mono-normal-nf-cn"
+# Ligature-free font with conventional letterforms
 cask "font-maple-mono-normal-nl"
+# Ligature-free font with conventional letterforms featuring CJK glyphs
 cask "font-maple-mono-normal-nl-cn"
+# Ligature-free font with conventional letterforms featuring Nerd Fonts icons
 cask "font-maple-mono-normal-nl-nf"
+# Ligature-free coding font with conventional forms, CJK glyphs and terminal icons
 cask "font-maple-mono-normal-nl-nf-cn"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # Cross-platform Git credential storage for multiple hosting providers
 cask "git-credential-manager"
@@ -169,6 +192,8 @@ cask "linearmouse"
 cask "localsend"
 # Open-source software for live streaming and screen recording
 cask "obs"
+# Git client based on the IntelliJ platform
+cask "detachhead/tap/rebased", trusted: true
 # Advanced API Debugging Proxy
 cask "reqable"
 # PDF reader and note-taking application
