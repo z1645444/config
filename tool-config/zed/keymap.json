@@ -126,7 +126,15 @@
       "y": "project_panel::Copy",
       "p": "project_panel::Paste",
       "x": "project_panel::Cut",
-      "d": "project_panel::Delete"
+      "d": "project_panel::Delete",
+
+      // 目录展开与折叠
+      "z o": "project_panel::ExpandSelectedEntry",
+      "z c": "project_panel::CollapseSelectedEntry",
+      "z shift-o": "project_panel::ExpandSelectedEntryAndChildren",
+      "z shift-c": "project_panel::CollapseSelectedEntryAndChildren",
+      "z shift-m": "project_panel::CollapseAllEntries",
+      "z shift-r": "project_panel::ExpandAllEntries"
     }
   },
 
