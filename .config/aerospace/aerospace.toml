@@ -110,6 +110,9 @@ run = "move-node-to-workspace 9"
 if = 'test %{app-bundle-id} = notion.id'
 run = "move-node-to-workspace 9"
 [[on-window-detected]]
+if = 'test %{app-bundle-id} = com.flomoapp.m'
+run = "move-node-to-workspace 9"
+[[on-window-detected]]
 if = 'test %{app-bundle-id} = net.cozic.joplin-desktop'
 run = "move-node-to-workspace 9"
 
