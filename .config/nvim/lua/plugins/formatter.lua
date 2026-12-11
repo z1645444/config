@@ -10,6 +10,11 @@ return {
           },
         },
         prettier = {
+          options = {
+            ext_parsers = {
+              txt = "markdown",
+            },
+          },
           prepend_args = {
             "--print-width",
             "160",

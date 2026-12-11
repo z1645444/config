@@ -65,3 +65,16 @@ end
 vim.g.python_host_prog = "/usr/bin/python2"
 vim.g.python3_host_prog = "/usr/bin/python3"
 
+--
+-- FILETYPES
+--
+-- Treat plain .txt files as markdown for rendering (render-markdown, treesitter)
+-- and markdown-scoped keymaps (e.g. <leader>cp, <leader>um). Neovim checks
+-- filename and non-negative pattern rules before extension rules, so special
+-- .txt files (CMakeLists.txt, requirements.txt, doc/*.txt help) keep their own ft.
+vim.filetype.add({
+  extension = {
+    txt = "markdown",
+  },
+})
+
