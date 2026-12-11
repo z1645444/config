@@ -93,6 +93,9 @@ run = "move-node-to-workspace 1"
 if = 'test %{app-bundle-id} = com.github.wez.wezterm'
 run = "move-node-to-workspace 6"
 [[on-window-detected]]
+if = 'test %{app-bundle-id} = com.mitchellh.ghostty'
+run = "move-node-to-workspace 6"
+[[on-window-detected]]
 if = 'test %{app-bundle-id} = org.filezilla-project.filezilla'
 run = "move-node-to-workspace 6"
 
